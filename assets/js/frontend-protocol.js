@@ -61,24 +61,34 @@
 		return '';
 	}
 
-	function shouldReplaceProbemWithPead(response) {
+	function brandForForm(response) {
 		var nested = getNestedData(response);
 
-		if (typeof nested.replace_probem_with_pead === 'boolean') {
-			return nested.replace_probem_with_pead;
+		if (nested.protocol_brand) {
+			return String(nested.protocol_brand);
 		}
 
 		var formName = String(nested.form_name || '');
 
-		return /PEAD/i.test(formName);
+		if (/PEAD/i.test(formName) || nested.replace_probem_with_pead === true) {
+			return 'PEAD';
+		}
+
+		if (/Oportunidades/i.test(formName)) {
+			return 'Oportunidades';
+		}
+
+		return 'ProBEM';
 	}
 
 	function adaptMessageForForm(message, response) {
-		if (!shouldReplaceProbemWithPead(response)) {
+		var brand = brandForForm(response);
+
+		if (brand === 'ProBEM') {
 			return message;
 		}
 
-		return String(message || '').replace(/ProBEM/gi, 'PEAD');
+		return String(message || '').replace(/ProBEM/gi, brand);
 	}
 
 	function decodeHtmlEntities(value) {

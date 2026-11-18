@@ -143,18 +143,48 @@ final class Plugin {
 	}
 
 	/**
-	 * Formulários PEAD reutilizam a mensagem do ProBEM com a marca trocada.
+	 * Formulários PEAD / Oportunidades reutilizam a mensagem do ProBEM com a marca trocada.
 	 */
 	public static function is_pead_form( string $form_name ): bool {
 		return false !== stripos( trim( $form_name ), 'PEAD' );
 	}
 
+	public static function is_oportunidades_form( string $form_name ): bool {
+		return false !== stripos( trim( $form_name ), 'Oportunidades' );
+	}
+
+	public static function brand_for_form( string $form_name ): string {
+		if ( self::is_pead_form( $form_name ) ) {
+			return 'PEAD';
+		}
+
+		if ( self::is_oportunidades_form( $form_name ) ) {
+			return 'Oportunidades';
+		}
+
+		return 'ProBEM';
+	}
+
+	public static function site_url_for_form( string $form_name ): string {
+		if ( self::is_pead_form( $form_name ) ) {
+			return 'https://adesaf.org.br/pead/';
+		}
+
+		if ( self::is_oportunidades_form( $form_name ) ) {
+			return 'https://adesaf.org.br/oportunidades/';
+		}
+
+		return 'https://adesaf.org.br/probem/';
+	}
+
 	public static function adapt_message_for_form( string $message, string $form_name ): string {
-		if ( ! self::is_pead_form( $form_name ) ) {
+		$brand = self::brand_for_form( $form_name );
+
+		if ( 'ProBEM' === $brand ) {
 			return $message;
 		}
 
-		return str_ireplace( 'ProBEM', 'PEAD', $message );
+		return str_ireplace( 'ProBEM', $brand, $message );
 	}
 
 	public static function is_plugin_meta_key( string $key ): bool {

@@ -172,13 +172,14 @@ final class SubmissionListener {
 			$protocol
 		);
 
-		$is_pead = Plugin::is_pead_form( $form_name );
+		$brand = Plugin::brand_for_form( $form_name );
 
 		if ( is_object( $ajax_handler ) && method_exists( $ajax_handler, 'add_response_data' ) ) {
 			$ajax_handler->add_response_data( 'protocol', $protocol );
 			$ajax_handler->add_response_data( 'protocol_line', $line );
 			$ajax_handler->add_response_data( 'form_name', $form_name );
-			$ajax_handler->add_response_data( 'replace_probem_with_pead', $is_pead );
+			$ajax_handler->add_response_data( 'protocol_brand', $brand );
+			$ajax_handler->add_response_data( 'replace_probem_with_pead', Plugin::is_pead_form( $form_name ) );
 		}
 
 		// Acrescenta à mensagem configurada sem substituí-la, quando a API interna permitir.

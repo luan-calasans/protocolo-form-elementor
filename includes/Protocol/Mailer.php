@@ -106,8 +106,6 @@ final class Mailer {
 	}
 
 	private function build_html_body( string $protocol, string $form_name ): string {
-		$is_pead = Plugin::is_pead_form( $form_name );
-
 		$brand = Plugin::adapt_message_for_form( 'ProBEM', $form_name );
 		$intro = Plugin::adapt_message_for_form(
 			__( 'Parabéns! Você se inscreveu para participar do ProBEM!', 'protocolo-elementor' ),
@@ -119,9 +117,7 @@ final class Mailer {
 		);
 		$label = __( 'Seu protocolo', 'protocolo-elementor' );
 		$outro = __( 'Acompanhe as próximas fases em', 'protocolo-elementor' );
-		$site_url = $is_pead
-			? 'https://adesaf.org.br/pead/'
-			: 'https://adesaf.org.br/probem/';
+		$site_url = Plugin::site_url_for_form( $form_name );
 		$site_label = 'adesaf.org.br';
 		$sign = Plugin::adapt_message_for_form(
 			__( 'Atenciosamente,<br>Equipe ProBEM', 'protocolo-elementor' ),
