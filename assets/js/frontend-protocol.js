@@ -78,6 +78,10 @@
 			return 'Oportunidades';
 		}
 
+		if (/Cons[óo]rcio/i.test(formName)) {
+			return 'Consórcio';
+		}
+
 		return 'ProBEM';
 	}
 

@@ -27,6 +27,13 @@ final class Mailer {
 			'Content-Type: text/html; charset=UTF-8',
 		);
 
+		$from_email = Plugin::from_email_for_form( $form_name );
+		if ( '' !== $from_email && is_email( $from_email ) ) {
+			$brand     = Plugin::brand_for_form( $form_name );
+			$headers[] = sprintf( 'From: %s <%s>', $brand, $from_email );
+			$headers[] = sprintf( 'Reply-To: %s', $from_email );
+		}
+
 		$body = $this->build_html_body( $protocol, $form_name );
 
 		return (bool) wp_mail( $email, $subject, $body, $headers );

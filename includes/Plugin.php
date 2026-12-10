@@ -143,7 +143,7 @@ final class Plugin {
 	}
 
 	/**
-	 * Formulários PEAD / Oportunidades reutilizam a mensagem do ProBEM com a marca trocada.
+	 * Formulários PEAD / Oportunidades / Consórcio reutilizam a mensagem do ProBEM com a marca trocada.
 	 */
 	public static function is_pead_form( string $form_name ): bool {
 		return false !== stripos( trim( $form_name ), 'PEAD' );
@@ -153,6 +153,15 @@ final class Plugin {
 		return false !== stripos( trim( $form_name ), 'Oportunidades' );
 	}
 
+	public static function is_consorcio_form( string $form_name ): bool {
+		$normalized = function_exists( 'remove_accents' )
+			? remove_accents( trim( $form_name ) )
+			: trim( $form_name );
+
+		return false !== stripos( $normalized, 'Consorcio' )
+			|| false !== stripos( trim( $form_name ), 'Consórcio' );
+	}
+
 	public static function brand_for_form( string $form_name ): string {
 		if ( self::is_pead_form( $form_name ) ) {
 			return 'PEAD';
@@ -160,6 +169,10 @@ final class Plugin {
 
 		if ( self::is_oportunidades_form( $form_name ) ) {
 			return 'Oportunidades';
+		}
+
+		if ( self::is_consorcio_form( $form_name ) ) {
+			return 'Consórcio';
 		}
 
 		return 'ProBEM';
@@ -174,7 +187,19 @@ final class Plugin {
 			return 'https://adesaf.org.br/oportunidades/';
 		}
 
+		if ( self::is_consorcio_form( $form_name ) ) {
+			return 'https://adesaf.org.br/consorcio/';
+		}
+
 		return 'https://adesaf.org.br/probem/';
+	}
+
+	public static function from_email_for_form( string $form_name ): string {
+		if ( self::is_consorcio_form( $form_name ) ) {
+			return 'consorcio@adesaf.org.br';
+		}
+
+		return '';
 	}
 
 	public static function adapt_message_for_form( string $message, string $form_name ): string {
