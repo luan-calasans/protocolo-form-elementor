@@ -113,6 +113,10 @@ final class Mailer {
 	}
 
 	private function build_html_body( string $protocol, string $form_name ): string {
+		if ( Plugin::is_consorcio_form( $form_name ) ) {
+			return $this->build_consorcio_html_body( $protocol );
+		}
+
 		$brand = Plugin::adapt_message_for_form( 'ProBEM', $form_name );
 		$intro = Plugin::adapt_message_for_form(
 			__( 'Parabéns! Você se inscreveu para participar do ProBEM!', 'protocolo-elementor' ),
@@ -192,6 +196,88 @@ final class Mailer {
 							</p>
 							<p style="margin:32px 0 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:14px;line-height:1.6;color:#374151;">
 								{$sign_safe}
+							</p>
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+</body>
+</html>
+HTML;
+	}
+
+	private function build_consorcio_html_body( string $protocol ): string {
+		$brand_escaped    = esc_html( 'Consórcio' );
+		$protocol_escaped = esc_html( $protocol );
+		$label_escaped    = esc_html__( 'Seu protocolo', 'protocolo-elementor' );
+		$title_escaped    = esc_html__( 'Manifestação de interesse registrada com sucesso!', 'protocolo-elementor' );
+		$p1_escaped       = esc_html__(
+			'Agradecemos o interesse da sua entidade em integrar o 1º Consórcio Brasileiro Associativo de Cannabis para Uso Medicinal, iniciativa pioneira no País, que nasce do compromisso coletivo com a ampliação e a democratização do acesso à Cannabis medicinal.',
+			'protocolo-elementor'
+		);
+		$p2_escaped       = esc_html__(
+			'O Consórcio encontra-se em fase de implantação. Assim que essa etapa for concluída, entraremos em contato para informar os próximos passos e as orientações para adesão.',
+			'protocolo-elementor'
+		);
+		$p3_escaped       = esc_html__(
+			'Importante: guarde o número do seu protocolo. Recomendamos que faça uma captura de tela (print) ou tire uma foto para futuras consultas.',
+			'protocolo-elementor'
+		);
+		$p4_escaped       = esc_html__(
+			'Agradecemos a confiança e o interesse em construir conosco esse novo capítulo da história da Cannabis medicinal no Brasil.',
+			'protocolo-elementor'
+		);
+
+		return <<<HTML
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{$brand_escaped}</title>
+</head>
+<body style="margin:0;padding:0;background:#f3f4f6;font-family:Georgia,'Times New Roman',serif;">
+	<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f6;padding:32px 16px;">
+		<tr>
+			<td align="center">
+				<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:520px;background:#ffffff;border:1px solid #e5e7eb;">
+					<tr>
+						<td style="padding:28px 32px 12px;border-bottom:1px solid #e5e7eb;">
+							<p style="margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;letter-spacing:0.08em;text-transform:uppercase;color:#6b7280;">
+								{$brand_escaped}
+							</p>
+						</td>
+					</tr>
+					<tr>
+						<td style="padding:36px 32px 40px;">
+							<p style="margin:0 0 18px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:17px;font-weight:600;line-height:1.45;color:#111827;">
+								{$title_escaped}
+							</p>
+							<p style="margin:0 0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;line-height:1.6;color:#111827;">
+								{$p1_escaped}
+							</p>
+							<p style="margin:0 0 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;line-height:1.6;color:#111827;">
+								{$p2_escaped}
+							</p>
+							<p style="margin:0 0 24px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;line-height:1.6;color:#111827;">
+								{$p3_escaped}
+							</p>
+							<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f9fafb;border:1px solid #e5e7eb;">
+								<tr>
+									<td align="center" style="padding:28px 20px;">
+										<p style="margin:0 0 8px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:12px;letter-spacing:0.1em;text-transform:uppercase;color:#6b7280;">
+											{$label_escaped}
+										</p>
+										<p style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:26px;line-height:1.3;letter-spacing:0.06em;color:#111827;font-weight:600;">
+											{$protocol_escaped}
+										</p>
+									</td>
+								</tr>
+							</table>
+							<p style="margin:24px 0 0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:15px;line-height:1.6;color:#374151;">
+								{$p4_escaped}
 							</p>
 						</td>
 					</tr>
